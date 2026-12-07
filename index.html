@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ulug'bek Qurbonov | Portfolio</title>
+  <style>
+    /* Ranglarni shu yerdan o'zgartiring */
+    :root {
+      --fon: #0f172a;
+      --karta: #1e293b;
+      --matn: #e2e8f0;
+      --xira: #94a3b8;
+      --rang: #38bdf8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: system-ui, sans-serif; background: var(--fon); color: var(--matn); line-height: 1.6; }
+    nav { position: sticky; top: 0; background: var(--fon); border-bottom: 1px solid var(--karta); padding: 16px; display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; }
+    nav a { color: var(--matn); text-decoration: none; }
+    nav a:hover { color: var(--rang); }
+    section { max-width: 900px; margin: 0 auto; padding: 64px 20px; }
+    .bosh { text-align: center; padding-top: 96px; }
+    h1 { font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.2; }
+    h1 span, h2 { color: var(--rang); }
+    h2 { margin-bottom: 24px; }
+    .yozuv { color: var(--xira); font-size: 1.2rem; margin: 12px 0 28px; min-height: 2em; }
+    .tugma { display: inline-block; background: var(--rang); color: var(--fon); padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+    .qator { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+    .karta { background: var(--karta); padding: 24px; border-radius: 12px; transition: transform .2s; }
+    .karta:hover { transform: translateY(-6px); }
+    .karta p { color: var(--xira); }
+    footer { text-align: center; color: var(--xira); padding: 32px 16px; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#haqimda">Men haqimda</a>
+    <a href="#konikmalar">Ko'nikmalar</a>
+    <a href="#loyihalar">Loyihalar</a>
+  </nav>
+
+  <section class="bosh">
+    <h1>Salom, men <span>Ulug'bek Qurbonov</span></h1>
+    <p class="yozuv" id="yozuv">Junior dasturchi</p>
+    <a class="tugma" href="#loyihalar">Loyihalarimni ko'rish</a>
+  </section>
+
+  <section id="haqimda">
+    <h2>Men haqimda</h2>
+    <p>Men junior dasturchiman va dasturlashga qiziqaman. Yangi narsalarni o'rganish va o'z loyihalarimni yaratishni maqsad qilganman.</p>
+  </section>
+
+  <section id="konikmalar">
+    <h2>Ko'nikmalar</h2>
+    <!-- Faqat o'zingiz biladigan yoki o'rganayotgan texnologiyalarni qoldiring -->
+    <div class="qator">
+      <div class="karta"><h3>HTML</h3><p>Sahifa tuzilishi</p></div>
+      <div class="karta"><h3>CSS</h3><p>Sahifa dizayni</p></div>
+      <div class="karta"><h3>JavaScript</h3><p>Sahifani jonlantirish</p></div>
+    </div>
+  </section>
+
+  <section id="loyihalar">
+    <h2>Loyihalar</h2>
+    <!-- O'z loyihalaringizni shu yerga yozing -->
+    <div class="qator">
+      <div class="karta"><h3>Portfolio sayt</h3><p>O'zim haqimdagi shaxsiy sahifa.</p></div>
+      <div class="karta"><h3>Keyingi loyiha</h3><p>Tez orada qo'shiladi.</p></div>
+      <div class="karta"><h3>Yana bir g'oya</h3><p>Tez orada qo'shiladi.</p></div>
+    </div>
+  </section>
+
+  <footer>© 2026 Ulug'bek Qurbonov</footer>
+
+  <script>
+    // Yozuv mashinkasi effekti
+    const sozlar = ["Junior dasturchi", "Dasturlashga qiziqaman", "Har kuni o'rganaman"];
+    const joy = document.getElementById("yozuv");
+    let soz = 0, harf = 0, ochirish = false;
+
+    function yoz() {
+      const matn = sozlar[soz];
+      harf += ochirish ? -1 : 1;
+      joy.textContent = matn.slice(0, harf) + "|";
+      let vaqt = ochirish ? 40 : 90;
+
+      if (!ochirish && harf === matn.length) {
+        ochirish = true;
+        vaqt = 1500;
+      } else if (ochirish && harf === 0) {
+        ochirish = false;
+        soz = (soz + 1) % sozlar.length;
+      }
+      setTimeout(yoz, vaqt);
+    }
+    yoz();
+  </script>
+</body>
+</html>
